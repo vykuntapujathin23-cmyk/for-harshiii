@@ -1,0 +1,407 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>I'm Really Sorry</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        min-height: 100vh;
+        background:
+            radial-gradient(circle at center, #171717 0%, #080808 45%, #000 100%);
+        color: #eee;
+        font-family: "Courier New", monospace;
+        overflow-x: hidden;
+    }
+
+    /* Cinematic noise */
+    body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.07;
+        background-image:
+            repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                #fff 3px
+            );
+        animation: scan 0.15s linear infinite;
+        z-index: 10;
+    }
+
+    @keyframes scan {
+        from { transform: translateY(0); }
+        to { transform: translateY(4px); }
+    }
+
+    /* Falling particles */
+    .particle {
+        position: fixed;
+        top: -10px;
+        width: 2px;
+        height: 2px;
+        background: #aaa;
+        opacity: 0.5;
+        animation: fall linear infinite;
+        z-index: 1;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(110vh);
+            opacity: 0;
+        }
+    }
+
+    .intro {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 25px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .intro-box {
+        max-width: 800px;
+    }
+
+    .small {
+        color: #777;
+        font-size: 13px;
+        letter-spacing: 5px;
+        margin-bottom: 25px;
+        animation: fadeIn 2s ease forwards;
+    }
+
+    .glitch {
+        font-size: clamp(45px, 10vw, 100px);
+        font-weight: bold;
+        letter-spacing: 8px;
+        color: #f2f2f2;
+        position: relative;
+        animation: glitch 2.5s infinite;
+    }
+
+    .glitch::before,
+    .glitch::after {
+        content: "I MESSED UP.";
+        position: absolute;
+        left: 0;
+        width: 100%;
+        overflow: hidden;
+    }
+
+    .glitch::before {
+        color: #777;
+        transform: translate(-3px, -2px);
+        clip-path: inset(0 0 55% 0);
+    }
+
+    .glitch::after {
+        color: #aaa;
+        transform: translate(3px, 2px);
+        clip-path: inset(60% 0 0 0);
+    }
+
+    @keyframes glitch {
+        0%, 85%, 100% {
+            transform: translate(0);
+        }
+        86% {
+            transform: translate(-3px, 2px);
+        }
+        88% {
+            transform: translate(3px, -2px);
+        }
+        90% {
+            transform: translate(0);
+        }
+    }
+
+    .subtitle {
+        margin-top: 30px;
+        color: #999;
+        font-size: 14px;
+        letter-spacing: 3px;
+        line-height: 2;
+    }
+
+    .scroll {
+        margin-top: 55px;
+        color: #555;
+        font-size: 12px;
+        letter-spacing: 3px;
+        animation: blink 1.5s infinite;
+    }
+
+    @keyframes blink {
+        50% { opacity: 0.25; }
+    }
+
+    .message-section {
+        min-height: 100vh;
+        padding: 100px 25px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        z-index: 2;
+    }
+
+    .message {
+        width: 100%;
+        max-width: 850px;
+        background: rgba(15, 15, 15, 0.85);
+        border: 1px solid #292929;
+        padding: 45px;
+        box-shadow: 0 0 60px rgba(0,0,0,0.8);
+    }
+
+    .line {
+        width: 45px;
+        height: 1px;
+        background: #777;
+        margin-bottom: 35px;
+    }
+
+    .message h2 {
+        font-size: 18px;
+        letter-spacing: 5px;
+        color: #aaa;
+        margin-bottom: 35px;
+    }
+
+    .message p {
+        font-family: Arial, sans-serif;
+        font-size: 17px;
+        line-height: 2;
+        color: #d0d0d0;
+        margin-bottom: 24px;
+    }
+
+    .highlight {
+        color: #fff;
+        font-weight: bold;
+    }
+
+    .final-section {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 30px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .final-box {
+        max-width: 750px;
+    }
+
+    .final-box h2 {
+        font-size: clamp(30px, 7vw, 65px);
+        letter-spacing: 5px;
+        margin-bottom: 35px;
+    }
+
+    .final-box p {
+        font-family: Arial, sans-serif;
+        color: #aaa;
+        font-size: 18px;
+        line-height: 2;
+    }
+
+    .end {
+        margin-top: 50px;
+        color: #666;
+        font-size: 12px;
+        letter-spacing: 4px;
+    }
+
+    .fade {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 1.2s ease;
+    }
+
+    .fade.show {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    @media (max-width: 600px) {
+        .message {
+            padding: 28px 22px;
+        }
+
+        .message p {
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .glitch {
+            letter-spacing: 4px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- Particles -->
+<div class="particle" style="left:5%; animation-duration:8s;"></div>
+<div class="particle" style="left:12%; animation-duration:11s;"></div>
+<div class="particle" style="left:20%; animation-duration:7s;"></div>
+<div class="particle" style="left:31%; animation-duration:13s;"></div>
+<div class="particle" style="left:43%; animation-duration:9s;"></div>
+<div class="particle" style="left:55%; animation-duration:12s;"></div>
+<div class="particle" style="left:67%; animation-duration:8s;"></div>
+<div class="particle" style="left:78%; animation-duration:10s;"></div>
+<div class="particle" style="left:89%; animation-duration:14s;"></div>
+<div class="particle" style="left:96%; animation-duration:9s;"></div>
+
+<!-- INTRO -->
+<section class="intro">
+    <div class="intro-box">
+        <div class="small">THIS IS NOT AN EXCUSE</div>
+
+        <div class="glitch">I MESSED UP.</div>
+
+        <div class="subtitle">
+            I know an "I'm sorry" can't undo everything.<br>
+            But I still need to say it.
+        </div>
+
+        <div class="scroll">
+            ↓ &nbsp; SCROLL DOWN &nbsp; ↓
+        </div>
+    </div>
+</section>
+
+
+<!-- MESSAGE -->
+<section class="message-section">
+
+    <div class="message fade">
+
+        <div class="line"></div>
+
+        <h2>THE THING I SHOULD HAVE SAID</h2>
+
+        <p>
+            I am reallyyyy sorrryyyy bangarammmmm 😭😭😭😭😭😭.
+        </p>
+
+        <p>
+            Neek anipinchii undachuuu analsindhii anesii sorry antav eppuduu anii kaniii
+            nenn nijangaa kavalanii analedh eyyy.
+        </p>
+
+        <p>
+            Okkadineyy untunna kadha most of the time alochanaluu alaa thiruguthunnaiii.
+            Aa time loo alaa enthaa control cheskunnaa avvatleee.
+        </p>
+
+        <p>
+            Nuvvuuuu naaa <span class="highlight">bangarammmm.</span>
+            Nuvvv antee nakkk chalaaaa istameyyyyy.
+        </p>
+
+        <p>
+            <span class="highlight">
+                I LOVEEEE YOUUUU MOREEE THANNN ANYY THINGGGG 😭😭😭
+            </span>
+        </p>
+
+        <p>
+            Ninnuuu hurt chesinandhukuuu, edipinchinandhukuuuuuu
+            chalaaa badhaaaa gaaa undhiii.
+        </p>
+
+        <p>
+            Nenee inkaa ninnuu ardhamm cheskokundaaaa
+            pichi pichiii gaaa matladesaaaa 😭😭😭😭😭😭
+        </p>
+
+        <p>
+            Naa misunderstandingg nuvvuuu nakk timee ivvvatlee anii kadhuuu.
+            <span class="highlight">
+                Youuu areeee givingggg caringg forr meee more overrr
+                crying forrr meeee.
+            </span>
+        </p>
+
+        <p>
+            Nuvvv eppuduuu nannuu hurt cheyaledheyyy.
+            <span class="highlight">Cheyavvv kudaaaaa.</span>
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- FINAL -->
+<section class="final-section">
+
+    <div class="final-box fade">
+
+        <div class="small">ONE LAST THING</div>
+
+        <h2>I'M SORRY.</h2>
+
+        <p>
+            I know words are easy.<br>
+            So I don't want this to just be another "sorry."
+        </p>
+
+        <p style="margin-top:25px;">
+            I want my actions to show you that<br>
+            I understood where I went wrong.
+        </p>
+
+        <div class="end">
+            NO EXCUSES. JUST SORRY.
+        </div>
+
+    </div>
+
+</section>
+
+
+<script>
+    // Reveal sections while scrolling
+    const elements = document.querySelectorAll(".fade");
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("show");
+            }
+        });
+    }, {
+        threshold: 0.15
+    });
+
+    elements.forEach(element => observer.observe(element));
+</script>
+
+</body>
+</html>
+```
